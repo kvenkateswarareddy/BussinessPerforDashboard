@@ -606,10 +606,10 @@ def main() -> None:
             --border: #cbd5e1;
             --text: var(--text-color, #17243a);
             --text-muted: var(--text-color, #17243a);
-            --sidebar-background: var(--secondary-background-color, #eef2f9);
-            --sidebar-text: var(--text-color, #17243a);
-            --sidebar-muted: var(--text-color, #17243a);
-            --sidebar-hover: var(--background-color, #f6f8fc);
+            --sidebar-background: #0f172a;
+            --sidebar-text: #f8fafc;
+            --sidebar-muted: #cbd5e1;
+            --sidebar-hover: #1e293b;
             --sidebar-active: var(--primary-color, #6d28d9);
             --primary: var(--primary-color, #6d28d9);
             --primary-hover: var(--primary-color, #6d28d9);
