@@ -600,22 +600,21 @@ def main() -> None:
         """
         <style>
         :root {
-            --page-background: #f1f5f9;
-            --surface: #ffffff;
-            --surface-muted: #e2e8f0;
+            --page-background: var(--background-color, #f6f8fc);
+            --surface: var(--secondary-background-color, #eef2f9);
+            --surface-muted: var(--secondary-background-color, #eef2f9);
             --border: #cbd5e1;
-            --text: #0f172a;
-            --text-muted: #334155;
-            --sidebar-background: #0f172a;
-            --sidebar-text: #f8fafc;
-            --sidebar-muted: #cbd5e1;
-            --sidebar-hover: #1e293b;
-            --sidebar-active: #4338ca;
-            --primary: #6d28d9;
-            --primary-hover: #5b21b6;
-            --accent: #0f766e;
-            --focus: #8b5cf6;
-            --action-gradient: linear-gradient(115deg, #7c3aed 0%, #4f46e5 52%, #2563eb 100%);
+            --text: var(--text-color, #17243a);
+            --text-muted: var(--text-color, #17243a);
+            --sidebar-background: var(--secondary-background-color, #eef2f9);
+            --sidebar-text: var(--text-color, #17243a);
+            --sidebar-muted: var(--text-color, #17243a);
+            --sidebar-hover: var(--background-color, #f6f8fc);
+            --sidebar-active: var(--primary-color, #6d28d9);
+            --primary: var(--primary-color, #6d28d9);
+            --primary-hover: var(--primary-color, #6d28d9);
+            --accent: var(--primary-color, #6d28d9);
+            --focus: var(--primary-color, #6d28d9);
         }
         .stApp { background: var(--page-background); color: var(--text); }
         .block-container {
@@ -652,45 +651,47 @@ def main() -> None:
         .stButton > button, .stDownloadButton > button {
             min-height: 2.65rem;
             border-radius: 0.65rem;
-            border: 1px solid #0f766e;
+            border: 1px solid var(--primary);
             color: #ffffff !important;
-            background: #0f766e;
+            background: var(--primary);
             font-weight: 600;
             transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
         }
         .stButton > button:not(:disabled):hover,
         .stDownloadButton > button:not(:disabled):hover {
-            border-color: #115e59;
+            border-color: var(--primary-hover);
             color: #ffffff !important;
-            background: #115e59;
-            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.24);
+            background: var(--primary-hover);
+            filter: brightness(0.9);
+            box-shadow: 0 4px 12px rgba(23, 36, 58, 0.18);
             transform: translateY(-1px);
         }
         .stButton > button[kind="primary"],
         .stDownloadButton > button[kind="primary"] {
             border: 0;
             color: #ffffff !important;
-            background: var(--action-gradient) !important;
-            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22);
+            background: var(--primary) !important;
+            box-shadow: 0 4px 12px rgba(23, 36, 58, 0.18);
         }
         .stButton > button[kind="primary"]:hover,
         .stDownloadButton > button[kind="primary"]:hover {
             color: #ffffff !important;
-            background: linear-gradient(115deg, #6d28d9 0%, #4338ca 52%, #1d4ed8 100%) !important;
-            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3);
+            background: var(--primary-hover) !important;
+            filter: brightness(0.9);
+            box-shadow: 0 6px 16px rgba(23, 36, 58, 0.24);
         }
         .stButton > button *, .stDownloadButton > button * {
             color: #ffffff !important;
         }
         .stButton > button:disabled, .stDownloadButton > button:disabled {
-            border-color: #cbd5e1;
-            color: #334155 !important;
-            background: #e2e8f0 !important;
+            border-color: var(--border);
+            color: var(--text-muted) !important;
+            background: var(--surface-muted) !important;
             box-shadow: none;
             cursor: not-allowed;
         }
         .stButton > button:disabled *, .stDownloadButton > button:disabled * {
-            color: #334155 !important;
+            color: var(--text-muted) !important;
         }
         .stButton > button:active, .stDownloadButton > button:active {
             transform: translateY(1px);
@@ -707,7 +708,7 @@ def main() -> None:
             background: var(--surface);
         }
         [data-baseweb="select"] input {
-            caret-color: #17243a;
+            caret-color: var(--text);
         }
         [data-baseweb="select"]:focus-within > div:first-child {
             outline: 2px solid var(--focus);
@@ -716,18 +717,18 @@ def main() -> None:
         .st-key-prediction-feature-selection {
             margin: 1rem 0 1.25rem;
             padding: 1rem 1rem 0.25rem;
-            border: 1px solid #5eead4;
-            border-left: 5px solid #0f766e;
+            border: 1px solid var(--primary);
+            border-left: 5px solid var(--primary);
             border-radius: 0.85rem;
-            background: linear-gradient(120deg, #ecfdf5 0%, #eff6ff 100%);
+            background: var(--surface);
         }
         .st-key-prediction-feature-selection label {
-            color: #115e59 !important;
+            color: var(--primary) !important;
             font-weight: 700;
         }
         .st-key-prediction-feature-selection [data-baseweb="tag"] {
             color: #ffffff;
-            background: #0f766e;
+            background: var(--primary);
             border-radius: 999px;
         }
         .st-key-prediction-feature-selection [data-baseweb="tag"] span {
@@ -750,19 +751,19 @@ def main() -> None:
         }
         section[data-testid="stSidebar"] [data-testid="stCaptionContainer"],
         section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
-            color: #e2e8f0 !important;
+            color: var(--sidebar-muted) !important;
         }
         section[data-testid="stSidebar"] [data-testid="stMetric"] {
             min-height: 0;
             padding: 0.75rem;
-            border-color: #334155;
+            border-color: var(--border);
             box-shadow: none;
         }
         section[data-testid="stSidebar"] [data-testid="stMetricLabel"] {
-            color: #334155 !important;
+            color: var(--text-muted) !important;
         }
         section[data-testid="stSidebar"] [data-testid="stMetricValue"] {
-            color: #0f172a !important;
+            color: var(--text) !important;
         }
         section[data-testid="stSidebar"] [data-testid="stRadio"] > div[role="radiogroup"] {
             gap: 0.25rem;
@@ -792,7 +793,7 @@ def main() -> None:
             color: var(--sidebar-text) !important;
         }
         section[data-testid="stSidebar"] hr {
-            border-color: #334155;
+            border-color: var(--border);
         }
         @media (max-width: 900px) {
             .block-container { padding-top: 1.5rem; }
