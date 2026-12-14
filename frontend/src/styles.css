@@ -396,12 +396,18 @@ input[type='file'] {
   font-weight: 700;
 }
 
+.analysis-controls select,
+.analysis-controls input:not([type='file']),
+.analysis-controls textarea {
+  color: var(--text);
+  color-scheme: light;
+  background-color: #fff;
+}
+
 .analysis-controls select {
   min-width: 220px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: #fff;
-  color: var(--text);
   padding: 10px 12px;
 }
 
