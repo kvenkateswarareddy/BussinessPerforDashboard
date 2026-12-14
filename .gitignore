@@ -1,0 +1,10 @@
+node_modules/
+frontend/node_modules/
+backend/.venv/
+backend/uploads/
+backend/*.db
+backend/.pytest_cache/
+frontend/dist/
+__pycache__/
+*.pyc
+.DS_Store
