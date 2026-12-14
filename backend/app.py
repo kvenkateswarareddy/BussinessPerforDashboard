@@ -600,12 +600,17 @@ def main() -> None:
         """
         <style>
         :root {
-            --page-background: #f6f8fc;
+            --page-background: #f1f5f9;
             --surface: #ffffff;
-            --surface-muted: #eef2f9;
-            --border: #dce3ee;
-            --text: #17243a;
-            --text-muted: #5d6b82;
+            --surface-muted: #e2e8f0;
+            --border: #cbd5e1;
+            --text: #0f172a;
+            --text-muted: #334155;
+            --sidebar-background: #0f172a;
+            --sidebar-text: #f8fafc;
+            --sidebar-muted: #cbd5e1;
+            --sidebar-hover: #1e293b;
+            --sidebar-active: #4338ca;
             --primary: #6d28d9;
             --primary-hover: #5b21b6;
             --accent: #0f766e;
@@ -618,10 +623,13 @@ def main() -> None:
             max-width: 1440px;
             padding: 2rem clamp(1rem, 3vw, 2.5rem) 3rem;
         }
-        h1, h2, h3 { color: var(--text); letter-spacing: -0.025em; }
+        h1, h2, h3 { color: var(--text) !important; letter-spacing: -0.025em; }
         h1 { font-size: clamp(1.8rem, 3.2vw, 2.7rem); line-height: 1.15; }
         h2 { font-size: clamp(1.4rem, 2.5vw, 2rem); }
-        p, label, [data-testid="stCaptionContainer"] { color: var(--text-muted); }
+        .stApp p, .stApp label, .stApp [data-testid="stCaptionContainer"] {
+            color: var(--text-muted);
+        }
+        [data-testid="stMarkdownContainer"] strong { color: var(--text); }
         [data-testid="stMetric"] {
             min-height: 112px;
             background: var(--surface);
@@ -728,16 +736,33 @@ def main() -> None:
         section[data-testid="stSidebar"] {
             min-width: min(250px, 86vw) !important;
             max-width: min(275px, 86vw) !important;
-            background: var(--surface-muted);
+            background: var(--sidebar-background) !important;
         }
         section[data-testid="stSidebar"] > div {
-            background: var(--surface-muted);
+            background: var(--sidebar-background) !important;
+        }
+        section[data-testid="stSidebar"] h1,
+        section[data-testid="stSidebar"] h2,
+        section[data-testid="stSidebar"] h3,
+        section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+        section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] strong {
+            color: var(--sidebar-text) !important;
+        }
+        section[data-testid="stSidebar"] [data-testid="stCaptionContainer"],
+        section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
+            color: #e2e8f0 !important;
         }
         section[data-testid="stSidebar"] [data-testid="stMetric"] {
             min-height: 0;
             padding: 0.75rem;
-            border-color: #d9e1ed;
+            border-color: #334155;
             box-shadow: none;
+        }
+        section[data-testid="stSidebar"] [data-testid="stMetricLabel"] {
+            color: #334155 !important;
+        }
+        section[data-testid="stSidebar"] [data-testid="stMetricValue"] {
+            color: #0f172a !important;
         }
         section[data-testid="stSidebar"] [data-testid="stRadio"] > div[role="radiogroup"] {
             gap: 0.25rem;
@@ -745,23 +770,29 @@ def main() -> None:
         section[data-testid="stSidebar"] [data-testid="stRadio"] > div[role="radiogroup"] > label {
             padding: 0.55rem 0.7rem;
             border-radius: 0.45rem;
-            color: var(--text-muted) !important;
+            color: var(--sidebar-text) !important;
             transition: background-color 120ms ease, color 120ms ease;
         }
         section[data-testid="stSidebar"] [data-testid="stRadio"] > div[role="radiogroup"] > label:hover {
-            background: #e1e8f3;
-            color: var(--text) !important;
+            background: var(--sidebar-hover);
+            color: var(--sidebar-text) !important;
         }
         section[data-testid="stSidebar"] [data-testid="stRadio"] > div[role="radiogroup"] > label:has(input:checked) {
-            background: #e0e7ff;
-            color: #3730a3 !important;
+            background: var(--sidebar-active);
+            color: #ffffff !important;
             font-weight: 650;
         }
         section[data-testid="stSidebar"] [data-testid="stRadio"] > div[role="radiogroup"] > label:has(input:checked) p {
-            color: #3730a3 !important;
+            color: #ffffff !important;
         }
         section[data-testid="stSidebar"] [data-testid="stRadio"] label p {
-            color: inherit !important;
+            color: var(--sidebar-text) !important;
+        }
+        section[data-testid="stSidebar"] [data-testid="stRadio"] label span {
+            color: var(--sidebar-text) !important;
+        }
+        section[data-testid="stSidebar"] hr {
+            border-color: #334155;
         }
         @media (max-width: 900px) {
             .block-container { padding-top: 1.5rem; }
